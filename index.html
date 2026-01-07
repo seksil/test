@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติอาจารย์ | Academic CV</title>
+    <meta name="description" content="ประวัติอาจารย์ - ผลงานวิชาการ การสอน และงานวิจัย">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Link to Public View -->
+    <a href="view.html" class="public-view-link" title="ดูหน้าสาธารณะ">
+        <i class="fas fa-eye"></i> ดู CV สาธารณะ
+    </a>
+
+    <div class="cv-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="profile-image-container">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=professional" alt="Profile Photo"
+                        class="profile-image" id="profileImage">
+                    <button class="edit-profile-btn" onclick="editProfile()">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+                <h1 class="profile-name" id="profileName">ชื่อ-นามสกุล</h1>
+                <p class="profile-title" id="profileTitle">ตำแหน่งทางวิชาการ</p>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <i class="fas fa-address-card"></i> ข้อมูลติดต่อ
+                    <button class="section-edit-btn" onclick="editContact()">
+                        <i class="fas fa-pen"></i>
+                    </button>
+                </h3>
+                <ul class="contact-list" id="contactList">
+                    <li><i class="fas fa-envelope"></i> <span id="contactEmail">email@example.com</span></li>
+                    <li><i class="fas fa-phone"></i> <span id="contactPhone">0XX-XXX-XXXX</span></li>
+                    <li><i class="fas fa-map-marker-alt"></i> <span id="contactAddress">ที่อยู่</span></li>
+                    <li><i class="fab fa-linkedin"></i> <span id="contactLinkedin">linkedin.com/in/username</span></li>
+                </ul>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <i class="fas fa-code"></i> ทักษะ
+                    <button class="section-add-btn" onclick="showModal('skill')">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="skills-list" id="skillsList">
+                    <!-- Skills will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Languages Section -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <i class="fas fa-language"></i> ภาษา
+                    <button class="section-add-btn" onclick="showModal('language')">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h3>
+                <div class="languages-list" id="languagesList">
+                    <!-- Languages will be rendered here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- About Section -->
+            <section class="content-section" id="aboutSection">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i> ประวัติส่วนตัว
+                    <button class="section-edit-btn" onclick="editAbout()">
+                        <i class="fas fa-pen"></i>
+                    </button>
+                </h2>
+                <p class="about-text" id="aboutText">
+                    เขียนคำแนะนำตัวเองที่นี่ อธิบายถึงจุดเด่น ประสบการณ์ และเป้าหมายในอาชีพของคุณ...
+                </p>
+            </section>
+
+            <!-- Experience Section -->
+            <section class="content-section" id="experienceSection">
+                <h2 class="section-title">
+                    <i class="fas fa-chalkboard-teacher"></i> ประสบการณ์การสอน
+                    <button class="section-add-btn" onclick="showModal('experience')">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h2>
+                <div class="timeline" id="experienceList">
+                    <!-- Experience items will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section class="content-section" id="educationSection">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i> การศึกษา
+                    <button class="section-add-btn" onclick="showModal('education')">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h2>
+                <div class="timeline" id="educationList">
+                    <!-- Education items will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Certificates Section -->
+            <section class="content-section" id="certificatesSection">
+                <h2 class="section-title">
+                    <i class="fas fa-book"></i> ผลงานวิจัย / วิชาการ
+                    <button class="section-add-btn" onclick="showModal('certificate')">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </h2>
+                <div class="certificates-grid" id="certificatesList">
+                    <!-- Certificates will be rendered here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay" onclick="hideModal()"></div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-user-edit"></i> แก้ไขข้อมูลส่วนตัว</h3>
+            <button class="modal-close" onclick="hideModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="profileForm" onsubmit="saveProfile(event)">
+            <div class="form-group">
+                <label for="inputName">ชื่อ-นามสกุล</label>
+                <input type="text" id="inputName" required>
+            </div>
+            <div class="form-group">
+                <label for="inputTitle">ตำแหน่งทางวิชาการ</label>
+                <input type="text" id="inputTitle" required>
+            </div>
+            <div class="form-group">
+                <label for="inputImageUrl">URL รูปโปรไฟล์</label>
+                <input type="url" id="inputImageUrl" placeholder="https://...">
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="hideModal()">ยกเลิก</button>
+                <button type="submit" class="btn btn-primary">บันทึก</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-address-card"></i> แก้ไขข้อมูลติดต่อ</h3>
+            <button class="modal-close" onclick="hideModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="contactForm" onsubmit="saveContact(event)">
+            <div class="form-group">
+                <label for="inputEmail">อีเมล</label>
+                <input type="email" id="inputEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="inputPhoneNum">เบอร์โทรศัพท์</label>
+                <input type="tel" id="inputPhoneNum" required>
+            </div>
+            <div class="form-group">
+                <label for="inputAddr">ที่อยู่</label>
+                <input type="text" id="inputAddr" required>
+            </div>
+            <div class="form-group">
+                <label for="inputLinkedinUrl">LinkedIn</label>
+                <input type="text" id="inputLinkedinUrl">
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="hideModal()">ยกเลิก</button>
+                <button type="submit" class="btn btn-primary">บันทึก</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-user"></i> แก้ไขข้อมูลเกี่ยวกับฉัน</h3>
+            <button class="modal-close" onclick="hideModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="aboutForm" onsubmit="saveAbout(event)">
+            <div class="form-group">
+                <label for="inputAbout">ประวัติโดยย่อ</label>
+                <textarea id="inputAbout" rows="5" required></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="hideModal()">ยกเลิก</button>
+                <button type="submit" class="btn btn-primary">บันทึก</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Experience Modal -->
+    <div class="modal" id="experienceModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-chalkboard-teacher"></i> <span id="experienceModalTitle">เพิ่มประสบการณ์การสอน</span>
+            </h3>
+            <button class="modal-close" onclick="hideModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="experienceForm" onsubmit="saveExperience(event)">
+            <input type="hidden" id="experienceId">
+            <div class="form-group">
+                <label for="inputJobTitle">รายวิชา/หลักสูตร</label>
+                <input type="text" id="inputJobTitle" required>
+            </div>
+            <div class="form-group">
+                <label for="inputCompany">สถาบัน/มหาวิทยาลัย</label>
+                <input type="text" id="inputCompany" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="inputExpStart">เริ่มต้น</label>
+                    <input type="month" id="inputExpStart" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputExpEnd">สิ้นสุด</label>
+                    <input type="month" id="inputExpEnd">
+                    <small>เว้นว่างถ้ายังทำงานอยู่</small>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputJobDesc">รายละเอียด</label>
+                <textarea id="inputJobDesc" rows="4"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="hideModal()">ยกเลิก</button>
+                <button type="submit" class="btn btn-primary">บันทึก</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Education Modal -->
+    <div class="modal" id="educationModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-graduation-cap"></i> <span id="educationModalTitle">เพิ่มการศึกษา</span></h3>
+            <button class="modal-close" onclick="hideModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="educationForm" onsubmit="saveEducation(event)">
+            <input type="hidden" id="educationId">
+            <div class="form-group">
+                <label for="inputDegree">วุฒิการศึกษา / สาขา</label>
+                <input type="text" id="inputDegree" required>
+            </div>
+            <div class="form-group">
+                <label for="inputSchool">สถานศึกษา</label>
+                <input type="text" id="inputSchool" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="inputEduStart">ปีเริ่มต้น</label>
+                    <input type="number" id="inputEduStart" min="1950" max="2100" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputEduEnd">ปีจบ</label>
+                    <input type="number" id="inputEduEnd" min="1950" max="2100">
+                    <small>เว้นว่างถ้ายังเรียนอยู่</small>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputGPA">เกรดเฉลี่ย (ถ้ามี)</label>
+                <input type="text" id="inputGPA" placeholder="เช่น 3.50">
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="hideModal()">ยกเลิก</button>
+                <button type="submit" class="btn btn-primary">บันทึก</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Skill Modal -->
+    <div class="modal" id="skillModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-code"></i> <span id="skillModalTitle">เพิ่มทักษะ</span></h3>
+            <button class="modal-close" onclick="hideModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="skillForm" onsubmit="saveSkill(event)">
+            <input type="hidden" id="skillId">
+            <div class="form-group">
+                <label for="inputSkillName">ชื่อทักษะ</label>
+                <input type="text" id="inputSkillName" required>
+            </div>
+            <div class="form-group">
+                <label for="inputSkillLevel">ระดับความชำนาญ</label>
+                <select id="inputSkillLevel" required>
+                    <option value="20">เริ่มต้น (20%)</option>
+                    <option value="40">พื้นฐาน (40%)</option>
+                    <option value="60">ปานกลาง (60%)</option>
+                    <option value="80" selected>ชำนาญ (80%)</option>
+                    <option value="100">เชี่ยวชาญ (100%)</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="hideModal()">ยกเลิก</button>
+                <button type="submit" class="btn btn-primary">บันทึก</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Language Modal -->
+    <div class="modal" id="languageModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-language"></i> <span id="languageModalTitle">เพิ่มภาษา</span></h3>
+            <button class="modal-close" onclick="hideModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="languageForm" onsubmit="saveLanguage(event)">
+            <input type="hidden" id="languageId">
+            <div class="form-group">
+                <label for="inputLangName">ภาษา</label>
+                <input type="text" id="inputLangName" required>
+            </div>
+            <div class="form-group">
+                <label for="inputLangLevel">ระดับ</label>
+                <select id="inputLangLevel" required>
+                    <option value="พื้นฐาน">พื้นฐาน</option>
+                    <option value="ปานกลาง">ปานกลาง</option>
+                    <option value="ดี" selected>ดี</option>
+                    <option value="ดีมาก">ดีมาก</option>
+                    <option value="ภาษาแม่">ภาษาแม่</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="hideModal()">ยกเลิก</button>
+                <button type="submit" class="btn btn-primary">บันทึก</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div class="modal" id="certificateModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-book"></i> <span id="certificateModalTitle">เพิ่มผลงานวิจัย/วิชาการ</span></h3>
+            <button class="modal-close" onclick="hideModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form id="certificateForm" onsubmit="saveCertificate(event)">
+            <input type="hidden" id="certificateId">
+            <div class="form-group">
+                <label for="inputCertName">ชื่อผลงานวิจัย / บทความ</label>
+                <input type="text" id="inputCertName" required>
+            </div>
+            <div class="form-group">
+                <label for="inputCertIssuer">ตีพิมพ์ / แหล่งเผยแพร่</label>
+                <input type="text" id="inputCertIssuer" required>
+            </div>
+            <div class="form-group">
+                <label for="inputCertYear">ปี</label>
+                <input type="number" id="inputCertYear" min="1950" max="2100" required>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="hideModal()">ยกเลิก</button>
+                <button type="submit" class="btn btn-primary">บันทึก</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal modal-small" id="deleteModal">
+        <div class="modal-header">
+            <h3><i class="fas fa-trash-alt"></i> ยืนยันการลบ</h3>
+            <button class="modal-close" onclick="hideModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <p>คุณต้องการลบข้อมูลนี้หรือไม่?</p>
+            <p class="delete-item-name" id="deleteItemName"></p>
+        </div>
+        <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="hideModal()">ยกเลิก</button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">ลบ</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="app.js"></script>
+</body>
+
+</html>

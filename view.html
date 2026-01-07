@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประวัติอาจารย์ | Academic CV</title>
+    <meta name="description" content="ประวัติอาจารย์ - ผลงานวิชาการ การสอน และงานวิจัย">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Hide all edit/add buttons in public view */
+        .edit-profile-btn,
+        .section-edit-btn,
+        .section-add-btn,
+        .item-actions,
+        .timeline-actions,
+        .certificate-actions,
+        .btn-icon {
+            display: none !important;
+        }
+
+        /* Add link to edit page */
+        .edit-page-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .edit-page-link:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .edit-page-link i {
+            font-size: 1rem;
+        }
+
+        /* Print button */
+        .print-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 180px;
+            background: var(--gray-700);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            z-index: 100;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+            background: var(--gray-800);
+        }
+
+        @media print {
+
+            .edit-page-link,
+            .print-btn {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cv-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="profile-image-container">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=professional" alt="Profile Photo"
+                        class="profile-image" id="profileImage">
+                </div>
+                <h1 class="profile-name" id="profileName">ชื่อ-นามสกุล</h1>
+                <p class="profile-title" id="profileTitle">ตำแหน่งทางวิชาการ</p>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <i class="fas fa-address-card"></i> ข้อมูลติดต่อ
+                </h3>
+                <ul class="contact-list" id="contactList">
+                    <li><i class="fas fa-envelope"></i> <span id="contactEmail">email@example.com</span></li>
+                    <li><i class="fas fa-phone"></i> <span id="contactPhone">0XX-XXX-XXXX</span></li>
+                    <li><i class="fas fa-map-marker-alt"></i> <span id="contactAddress">ที่อยู่</span></li>
+                    <li><i class="fab fa-linkedin"></i> <span id="contactLinkedin">linkedin.com/in/username</span></li>
+                </ul>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <i class="fas fa-code"></i> ทักษะ
+                </h3>
+                <div class="skills-list" id="skillsList">
+                    <!-- Skills will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Languages Section -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <i class="fas fa-language"></i> ภาษา
+                </h3>
+                <div class="languages-list" id="languagesList">
+                    <!-- Languages will be rendered here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- About Section -->
+            <section class="content-section" id="aboutSection">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i> ประวัติส่วนตัว
+                </h2>
+                <p class="about-text" id="aboutText">
+                    เขียนคำแนะนำตัวเองที่นี่ อธิบายถึงจุดเด่น ประสบการณ์ และเป้าหมายในอาชีพของคุณ...
+                </p>
+            </section>
+
+            <!-- Experience Section -->
+            <section class="content-section" id="experienceSection">
+                <h2 class="section-title">
+                    <i class="fas fa-chalkboard-teacher"></i> ประสบการณ์การสอน
+                </h2>
+                <div class="timeline" id="experienceList">
+                    <!-- Experience items will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section class="content-section" id="educationSection">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i> การศึกษา
+                </h2>
+                <div class="timeline" id="educationList">
+                    <!-- Education items will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Certificates Section -->
+            <section class="content-section" id="certificatesSection">
+                <h2 class="section-title">
+                    <i class="fas fa-book"></i> ผลงานวิจัย / วิชาการ
+                </h2>
+                <div class="certificates-grid" id="certificatesList">
+                    <!-- Certificates will be rendered here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="view.js"></script>
+</body>
+
+</html>
